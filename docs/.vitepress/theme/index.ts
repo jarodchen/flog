@@ -26,6 +26,7 @@ export default {
     //   1. EnhanceAppContext 里的 router 类型不确定（VitePress 可能没暴露 scrollBehavior）
     //   2. Layout.vue 的 CSS 可能把滚动容器从 html/body 转移到了 .Layout
     // 这里用最笨但最稳的方式：直接劫持 <a href="#..."> 的 click
+    if (typeof window !== 'undefined') {
     window.addEventListener('click', (e) => {
       const target = e.target as HTMLElement
       if (!target) return
@@ -59,6 +60,7 @@ export default {
         }
       }, 30)
     }, true) // capture=true，在 Vue Router 之前拦截
+    }
     // 供首页 markdown 通过 <HomeCarousel /> 直接调用（浮动在文章列表右侧）
     app.component('HomeCarousel', HomeCarousel)
     // 供分类索引页 markdown 通过 <CategoryCarousel /> 调用（热门分类精选轮播）
